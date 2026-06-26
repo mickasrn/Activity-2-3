@@ -30,13 +30,23 @@ namespace micka
 
         static void Main(string[] args)
         {
-            Console.WriteLine("Enter your name: ");
-            string name = Console.ReadLine();
+            while (true)
+            {
+                Console.WriteLine("Enter your name (or type 'exit' to quit): ");
+                string name = Console.ReadLine();
 
-            string myName = Name(name);
-            string fullName = Capitalize(myName);
+                if (string.IsNullOrWhiteSpace(name) || name.Trim().ToLower() == "exit")
+                {
+                    Console.WriteLine("Goodbye!");
+                    break;
+                }
 
-            Console.WriteLine(fullName);
+                string myName = Name(name);
+                string fullName = Capitalize(myName);
+
+                Console.WriteLine(fullName);
+                Console.WriteLine();
+            }
         }
     }
 }
