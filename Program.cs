@@ -30,6 +30,8 @@ namespace micka
 
         static void Main(string[] args)
         {
+            int nameCount = 0;
+
             while (true)
             {
                 Console.WriteLine("Enter your name (or type 'exit' to quit): ");
@@ -37,7 +39,7 @@ namespace micka
 
                 if (string.IsNullOrWhiteSpace(name) || name.Trim().ToLower() == "exit")
                 {
-                    Console.WriteLine("Goodbye!");
+                    Console.WriteLine($"Goodbye! You formatted {nameCount} name(s).");
                     break;
                 }
 
@@ -46,6 +48,8 @@ namespace micka
 
                 Console.WriteLine(fullName);
                 Console.WriteLine();
+
+                nameCount++;
             }
         }
     }
